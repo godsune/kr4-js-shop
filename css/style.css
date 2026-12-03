@@ -239,3 +239,13 @@ html {
 .skip-link:focus {
   top: 1rem;
 }
+
+/* Валидация формы */
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--danger) !important;
+  outline: 1px solid var(--danger);
+}
+input[type="checkbox"][aria-invalid="true"] {
+  outline: 2px solid var(--danger);
+}

@@ -1,138 +1,243 @@
+/* Адаптивные стили для КР №3. Подход: Mobile First. */
+
 *, *::before, *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 img, video {
-    max-width: 100%;
-    height: auto;
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 body {
-    overflow-x: hidden;
+  overflow-x: hidden;
 }
 
-.container,
-.main,
+/* ================= КОНТЕЙНЕРЫ ================= */
+.wrap {
+  width: min(100% - 32px, 1200px);
+  margin-inline: auto;
+}
+
 .section {
-    width: min(100% - 32px, 1200px);
-    margin-inline: auto;
+  padding-block: clamp(24px, 5vw, 64px);
 }
 
-.section {
-    padding-block: clamp(24px, 5vw, 64px);
+/* ================= ШАПКА (MOBILE FIRST) ================= */
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding-block: 12px;
 }
 
-.site-nav__list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 0;
-    margin: 0;
-    list-style: none;
+.site-nav {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 4px;
 }
 
-.site-nav__link {
-    display: block;
-    padding: 12px 16px;
+.site-nav a {
+  display: block;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
 }
 
+.cart-link {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Скрываем липкую шапку на мобильных, чтобы она не мешала */
 .site-header {
-    position: static;
+  position: static;
 }
 
-@media (min-width: 768px) {
-    .site-nav__list {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-    }
-    .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 100;
-    }
-}
-
+/* ================= HERO ================= */
 .hero {
-    display: grid;
-    gap: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 8vw, 3.5rem);
+}
+
+/* ================= СЕТКА КАРТОЧЕК (MOBILE) ================= */
+.product-grid {
+  grid-template-columns: 1fr;
+}
+
+/* ================= ФИЛЬТРЫ КАТАЛОГА ================= */
+.filters-panel {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.filters-panel > div {
+  width: 100%;
+}
+
+/* ================= ТАБЛИЦА ================= */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.comparison-table {
+  min-width: 640px;
+}
+
+/* ================= ФОРМЫ ================= */
+form {
+  grid-template-columns: 1fr !important;
+}
+
+form > div {
+  grid-column: 1 / -1 !important;
+}
+
+/* ================= ПЛАНШЕТ (от 768px) ================= */
+@media (min-width: 768px) {
+  .header-inner {
+    flex-direction: row;
     align-items: center;
-    grid-template-columns: 1fr;
-}
+    justify-content: space-between;
+  }
 
-@media (min-width: 768px) {
-    .hero {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-.products-grid {
-    display: grid;
-    grid-template-columns: 1fr;
+  .site-nav {
+    flex-direction: row;
+    width: auto;
     gap: 16px;
+  }
+
+  .site-nav a {
+    padding: 0;
+    background: transparent;
+    border: none;
+  }
+
+  .cart-link {
+    width: auto;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters-panel {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filters-panel > div {
+    width: auto;
+  }
+  
+  form {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  
+  /* Класс для широких полей в форме */
+  .form-wide {
+    grid-column: 1 / -1 !important;
+  }
 }
 
-@media (min-width: 768px) {
-    .products-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
+/* ================= ДЕСКТОП (от 1024px) ================= */
 @media (min-width: 1024px) {
-    .products-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  
+  .hero {
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .hero-copy {
+    flex: 1;
+  }
 }
 
-.catalog-layout {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 24px;
+/* ================= БОЛЬШОЙ ДЕСКТОП (от 1200px) ================= */
+@media (min-width: 1200px) {
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
-@media (min-width: 768px) {
-    .catalog-layout {
-        grid-template-columns: 260px 1fr;
-    }
-}
-
-.order-form {
-    display: grid;
-    gap: 16px;
-}
-
-.order-form__group {
-    display: grid;
-    gap: 4px;
-}
-
-.order-form__input,
-.order-form__textarea,
-.order-form__select {
-    width: 100%;
-    min-height: 44px;
-}
-
-@media (min-width: 768px) {
-    .order-form {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .order-form__group--wide {
-        grid-column: 1 / -1;
-    }
-}
-
-.table-wrapper {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-}
-
-.product-table {
-    width: 100%;
-    min-width: 640px;
-    border-collapse: collapse;
+/* ================= КАРТОЧНАЯ ТАБЛИЦА НА МОБИЛЬНЫХ (ДОРАБОТКА) ================= */
+@media (max-width: 767px) {
+  .comparison-table, 
+  .comparison-table thead, 
+  .comparison-table tbody, 
+  .comparison-table th, 
+  .comparison-table td, 
+  .comparison-table tr { 
+    display: block; 
+  }
+  
+  .comparison-table thead tr { 
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+  
+  .comparison-table tr { 
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 16px;
+    background: var(--surface);
+    padding: 8px;
+  }
+  
+  .comparison-table td { 
+    border: none;
+    border-bottom: 1px solid var(--line); 
+    position: relative;
+    padding-left: 50%; 
+    text-align: right;
+  }
+  
+  .comparison-table td:last-child {
+    border-bottom: 0;
+  }
+  
+  .comparison-table td:before { 
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 45%; 
+    padding-right: 10px; 
+    white-space: nowrap;
+    text-align: left;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  
+  /* Подставляем названия колонок через CSS */
+  .comparison-table td:nth-of-type(1):before { content: "Модель"; }
+  .comparison-table td:nth-of-type(2):before { content: "Цена"; }
+  .comparison-table td:nth-of-type(3):before { content: "Экран"; }
+  .comparison-table td:nth-of-type(4):before { content: "ОЗУ"; }
+  .comparison-table td:nth-of-type(5):before { content: "Процессор"; }
 }

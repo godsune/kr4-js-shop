@@ -109,6 +109,52 @@ function formatPrice(value) {
   return value.toLocaleString("ru-RU") + " ₽";
 }
 
+// ==========================================
+// ФУНКЦИИ ДЛЯ ПРАКТИЧЕСКОГО ЗАНЯТИЯ №16
+// ==========================================
+
+function searchProducts(products, query) {
+  const normalizedQuery = query.trim().toLowerCase();
+  if (normalizedQuery === "") return products;
+  return products.filter((product) => product.title.toLowerCase().includes(normalizedQuery));
+}
+
+function filterProductsByCategory(products, category) {
+  if (category === "all") return products;
+  return products.filter((product) => product.category === category);
+}
+
+function filterAvailableProducts(products) {
+  return products.filter((product) => product.isAvailable);
+}
+
+function sortProductsByPrice(products, direction = "asc") {
+  const productsCopy = [...products];
+  if (direction === "desc") {
+    return productsCopy.sort((a, b) => b.price - a.price);
+  }
+  return productsCopy.sort((a, b) => a.price - b.price);
+}
+
+function countProducts(products) {
+  return products.length;
+}
+
+function countAvailableProducts(products) {
+  return products.filter((product) => product.isAvailable).length;
+}
+
+function calculateAveragePrice(products) {
+  if (products.length === 0) return 0;
+  const total = products.reduce((sum, product) => sum + product.price, 0);
+  return total / products.length;
+}
+
+function calculateTotalPrice(products) {
+  return products.reduce((sum, product) => sum + product.price, 0);
+}
+// ==========================================
+
 function getCart() {
   return JSON.parse(localStorage.getItem("techshop-cart") || "[]");
 }
@@ -171,8 +217,8 @@ function renderCards(list, container) {
 
   list.forEach(product => {
     const card = document.createElement("article");
-card.className = "product-card";
-card.setAttribute("role", "listitem");
+    card.className = "product-card";
+    card.setAttribute("role", "listitem");
     
     const badge = product.isAvailable 
       ? '<span class="product-card__badge">В наличии</span>' 
@@ -186,7 +232,7 @@ card.setAttribute("role", "listitem");
       <div class="product-card__media">
         ${badge}
         <a href="product.html?id=${product.id}">
-          <img src="${product.image}" alt="${product.title}">
+          <img src="${product.image}" alt="${product.title}" width="400" height="300" loading="lazy">
         </a>
       </div>
       <div class="product-card__body">
@@ -235,7 +281,10 @@ function renderProductPage() {
     <a href="catalog.html" class="product-page__back">← Вернуться в каталог</a>
     <div class="product-page">
       <div class="product-page__image">
-        <img src="${product.image}" alt="${product.title}">
+        <picture>
+          <source srcset="${product.image}" type="image/webp">
+          <img src="${product.image}" alt="${product.title}" width="800" height="600" loading="lazy" style="width: 100%; height: 100%; object-fit: contain;">
+        </picture>
       </div>
       <div class="product-page__info">
         <p class="product-page__category">${product.categoryName}</p>
@@ -316,7 +365,7 @@ function renderCartPage() {
 
     html += `
       <div style="display: grid; grid-template-columns: 80px 1fr auto; gap: 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line);">
-        <img src="${product.image}" alt="${product.title}" style="width: 80px; height: 80px; object-fit: contain; border-radius: 8px; background: #f8fafc;">
+        <img src="${product.image}" alt="${product.title}" width="80" height="80" style="object-fit: contain; border-radius: 8px; background: #f8fafc;">
         <div>
           <h3 style="font-size: 1.1rem; margin-bottom: .5rem;">${product.title}</h3>
           <div style="display: flex; gap: .5rem; align-items: center;">
@@ -383,6 +432,19 @@ function renderCartPage() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  // --- Проверки для ПЗ №16 (Смотрите вывод в консоли F12) ---
+  console.log("=== ТЕСТЫ ДЛЯ ПРАКТИЧЕСКОГО ЗАНЯТИЯ №16 ===");
+  console.log("Всего товаров:", countProducts(products));
+  console.log("В наличии:", countAvailableProducts(products));
+  console.log("Средняя цена:", calculateAveragePrice(products).toFixed(2), "₽");
+  console.log("Общая стоимость всех товаров:", calculateTotalPrice(products), "₽");
+  
+  console.log("Поиск по слову 'ноутбук':", searchProducts(products, "ноутбук").map(p => p.title));
+  console.log("Только аксессуары:", filterProductsByCategory(products, "accessories").map(p => p.title));
+  console.log("Сортировка по возрастанию (первые 3):", sortProductsByPrice(products, "asc").slice(0, 3).map(p => `${p.title} - ${p.price}₽`));
+  console.log("Сортировка по убыванию (первые 3):", sortProductsByPrice(products, "desc").slice(0, 3).map(p => `${p.title} - ${p.price}₽`));
+  console.log("===========================================");
+
   updateCartCount();
   
   let currentCategory = "all";
@@ -418,6 +480,11 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       updateCatalog();
       
+      const statsContainer = document.getElementById("catalogStats");
+      if (statsContainer) {
+        statsContainer.textContent = `Всего моделей: ${countProducts(products)}. В наличии: ${countAvailableProducts(products)}. Средняя цена: ${calculateAveragePrice(products).toFixed(2)} ₽.`;
+      }
+
       const searchInput = document.getElementById("searchInput");
       if (searchInput) {
         searchInput.addEventListener("input", (e) => {
@@ -466,40 +533,130 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // --- ВАЛИДАЦИЯ ФОРМЫ КОНТАКТОВ (ПЗ №17) ---
   const contactForm = document.getElementById("contactForm");
   if (contactForm) {
     contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
       
-      const phone = document.getElementById("cPhone") ? document.getElementById("cPhone").value : "";
-      if (phone) {
-        const cleanPhone = phone.replace(/\D/g, "");
-        if (cleanPhone.length < 10) {
-          alert("Пожалуйста, введите корректный номер телефона.");
-          return;
-        }
+      const oldErrors = contactForm.querySelectorAll(".field-error");
+      oldErrors.forEach(el => el.remove());
+      contactForm.querySelectorAll("[aria-invalid='true']").forEach(el => el.removeAttribute("aria-invalid"));
+
+      const nameInput = document.getElementById("cName");
+      const emailInput = document.getElementById("cEmail");
+      const phoneInput = document.getElementById("cPhone");
+      const agreeInput = document.getElementById("cAgree");
+      
+      let isValid = true;
+
+      function showError(input, message) {
+        isValid = false;
+        input.setAttribute("aria-invalid", "true");
+        const error = document.createElement("span");
+        error.className = "field-error";
+        error.style.color = "var(--danger)";
+        error.style.fontSize = "0.85rem";
+        error.style.marginTop = "4px";
+        error.style.display = "block";
+        error.textContent = message;
+        input.parentNode.appendChild(error);
       }
 
-      const statusMsg = document.getElementById("contactStatus") || document.getElementById("formStatus");
-      if (statusMsg) {
-        statusMsg.style.display = "block";
-        setTimeout(() => { statusMsg.style.display = "none"; }, 5000);
+      if (!nameInput.value.trim()) {
+        showError(nameInput, "Пожалуйста, введите имя.");
       }
-      contactForm.reset();
+
+      const emailValue = emailInput.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailValue) {
+        showError(emailInput, "Пожалуйста, введите email.");
+      } else if (!emailRegex.test(emailValue)) {
+        showError(emailInput, "Введите корректный email (например, name@mail.ru).");
+      }
+
+      const phoneValue = phoneInput.value.trim();
+      const cleanPhone = phoneValue.replace(/\D/g, "");
+      if (!phoneValue) {
+        showError(phoneInput, "Пожалуйста, введите телефон.");
+      } else if (cleanPhone.length < 10) {
+        showError(phoneInput, "Введите корректный номер (минимум 10 цифр).");
+      }
+
+      if (!agreeInput.checked) {
+        isValid = false;
+        const error = document.createElement("span");
+        error.className = "field-error";
+        error.style.color = "var(--danger)";
+        error.textContent = "Необходимо согласие на обработку данных.";
+        agreeInput.parentNode.appendChild(error);
+      }
+
+      if (isValid) {
+        const statusMsg = document.getElementById("contactStatus");
+        if (statusMsg) {
+          statusMsg.style.display = "block";
+          setTimeout(() => { statusMsg.style.display = "none"; }, 5000);
+        }
+        contactForm.reset();
+      }
     });
   }
 
+  // --- ВАЛИДАЦИЯ ФОРМЫ ЗАКАЗА (order.html) ---
   const orderForm = document.getElementById("orderForm");
   if (orderForm) {
     orderForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      document.getElementById("orderStatus").style.display = "block";
-      orderForm.reset();
-      localStorage.removeItem("techshop-cart");
-      localStorage.removeItem("techshop-promo");
-      updateCartCount();
-      document.getElementById("cartContainer").innerHTML = `<h2 style="color: var(--green); text-align: center; padding: 3rem 0;">Заказ оформлен!</h2>`;
-      document.getElementById("checkoutFormContainer").style.display = "none";
+      
+      const oldErrors = orderForm.querySelectorAll(".field-error");
+      oldErrors.forEach(el => el.remove());
+      orderForm.querySelectorAll("[aria-invalid='true']").forEach(el => el.removeAttribute("aria-invalid"));
+
+      const nameInput = document.getElementById("orderName");
+      const emailInput = document.getElementById("orderEmail");
+      const phoneInput = document.getElementById("orderPhone");
+      
+      let isValid = true;
+
+      function showError(input, message) {
+        isValid = false;
+        input.setAttribute("aria-invalid", "true");
+        const error = document.createElement("span");
+        error.className = "field-error";
+        error.style.color = "var(--danger)";
+        error.style.fontSize = "0.85rem";
+        error.style.marginTop = "4px";
+        error.style.display = "block";
+        error.textContent = message;
+        input.parentNode.appendChild(error);
+      }
+
+      if (!nameInput.value.trim() || nameInput.value.trim().length < 2) {
+        showError(nameInput, "Введите имя (минимум 2 символа).");
+      }
+
+      const emailValue = emailInput.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(emailValue)) {
+        showError(emailInput, "Введите корректный email.");
+      }
+
+      const phoneValue = phoneInput.value.trim();
+      const cleanPhone = phoneValue.replace(/\D/g, "");
+      if (cleanPhone.length < 10) {
+        showError(phoneInput, "Введите корректный номер телефона.");
+      }
+
+      if (isValid) {
+        document.getElementById("orderStatus").style.display = "block";
+        orderForm.reset();
+        localStorage.removeItem("techshop-cart");
+        localStorage.removeItem("techshop-promo");
+        updateCartCount();
+        document.getElementById("cartContainer").innerHTML = `<h2 style="color: var(--green); text-align: center; padding: 3rem 0;">Заказ оформлен!</h2>`;
+        document.getElementById("checkoutFormContainer").style.display = "none";
+      }
     });
   }
 
