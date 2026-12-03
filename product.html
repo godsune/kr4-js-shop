@@ -5,55 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Товар — TechShop</title>
     <link rel="stylesheet" href="css/style.css">
-    <style>
-        .product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-        @media (max-width: 768px) { .product-layout { grid-template-columns: 1fr; } }
-        .spec-table { width: 100%; border-collapse: collapse; }
-        .spec-table th, .spec-table td { padding: 12px; border-bottom: 1px solid var(--border); text-align: left; }
-    </style>
 </head>
 <body>
 
+<div class="topbar">
+    <div class="wrap">
+        <span>Москва · учебный магазин</span>
+        <a href="#">Обратная связь</a>
+    </div>
+</div>
+
 <header class="site-header">
-    <div class="container header-inner">
-        <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 8px;">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-    TechShop
-</a>
-        <nav class="nav">
-            <a href="index.html">Главная</a>
-            <a href="catalog.html">Каталог</a>
-            <a href="order.html">Корзина <span class="js-cart-count" style="background: #0d6efd; color: white; padding: 2px 6px; border-radius: 10px; font-size: 0.8rem;">0</span></a>
-        </nav>
+    <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+            <span class="brand-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="20" x2="22" y2="20"></line></svg>
+            </span>
+            <span class="brand-word">Tech<span>Shop</span></span>
+        </a>
+        <nav class="site-nav">
+    <a href="index.html">Главная</a>
+    <a href="catalog.html">Каталог</a>
+    <a href="contacts.html">Контакты</a>
+</nav>
+        <a class="cart-link" href="order.html">
+            Корзина <span class="cart-count js-cart-count">0</span>
+        </a>
     </div>
 </header>
 
-<main class="container" style="padding-top: 40px; padding-bottom: 80px;">
-    <div id="productContainer"></div>
+<main class="wrap main" id="productPage">
+    <!-- Сюда JS вставит страницу товара -->
 </main>
 
-<footer style="background: var(--surface); border-top: 1px solid var(--border); padding: 40px 0; margin-top: 80px;">
-    <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px;">
+<footer class="site-footer">
+    <div class="wrap footer-inner">
         <div>
-            <p style="font-weight: 800; margin-bottom: 8px;">TechShop</p>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">Учебный магазин техники.<br>© 2026 Все права защищены.</p>
+            <strong>TechShop</strong>
+            <p>Учебный магазин техники. © 2026</p>
         </div>
-        <div>
-            <p style="font-weight: 600; margin-bottom: 8px;">Навигация</p>
-            <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 4px;">
-                <li><a href="index.html" style="color: var(--text-muted); font-size: 0.9rem;">Главная</a></li>
-                <li><a href="catalog.html" style="color: var(--text-muted); font-size: 0.9rem;">Каталог</a></li>
-                <li><a href="order.html" style="color: var(--text-muted); font-size: 0.9rem;">Корзина</a></li>
-            </ul>
-        </div>
-        <div>
-            <p style="font-weight: 600; margin-bottom: 8px;">Контакты</p>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">support@techshop.ru<br>+7 (900) 123-45-67</p>
-        </div>
+        <a class="back-to-top" href="#" aria-label="Наверх">↑</a>
     </div>
 </footer>
 
-<script src="js/data.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

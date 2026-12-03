@@ -8,71 +8,78 @@
 </head>
 <body>
 
+<div class="topbar">
+    <div class="wrap">
+        <span>Москва · учебный магазин</span>
+        <a href="contacts.html">Обратная связь</a>
+    </div>
+</div>
+
 <header class="site-header">
-    <div class="container header-inner">
-        <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 8px;">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-    TechShop
-</a>
-        <nav class="nav">
+    <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+            <span class="brand-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="20" x2="22" y2="20"></line></svg>
+            </span>
+            <span class="brand-word">Tech<span>Shop</span></span>
+        </a>
+        <nav class="site-nav">
             <a href="index.html">Главная</a>
             <a href="catalog.html">Каталог</a>
-            <a href="order.html">Корзина <span class="js-cart-count" style="background: #0d6efd; color: white; padding: 2px 6px; border-radius: 10px; font-size: 0.8rem;">0</span></a>
+            <a href="contacts.html">Контакты</a>
         </nav>
+        <a class="cart-link" href="order.html" aria-current="page">
+            Корзина <span class="cart-count js-cart-count">0</span>
+        </a>
     </div>
 </header>
 
-<main class="container" style="padding-top: 40px; padding-bottom: 80px; max-width: 600px;">
-    <h1 style="margin-bottom: 24px;">Оформление заказа</h1>
-    
-    <form id="orderForm" style="display: flex; flex-direction: column; gap: 16px; background: white; padding: 24px; border-radius: 12px; border: 1px solid var(--border);">
-        <div>
-            <label for="name" style="display: block; margin-bottom: 4px; font-weight: 600;">Имя</label>
-            <input type="text" id="name" required style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit;">
+<main class="wrap main">
+    <div class="page-title">
+        <h1>Оформление заказа</h1>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: start; max-width: 900px;">
+        
+        <!-- Левая часть: корзина и промокод -->
+        <div id="cartContainer">
+            <!-- Сюда JS вставит товары -->
         </div>
-        <div>
-            <label for="email" style="display: block; margin-bottom: 4px; font-weight: 600;">Email</label>
-            <input type="email" id="email" required style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit;">
+
+        <!-- Правая часть: Форма оформления -->
+        <div id="checkoutFormContainer" style="border: 1px solid var(--line); padding: 2rem; border-radius: var(--radius); background: var(--surface);">
+            <h2 style="font-size: 1.3rem; margin-bottom: 1.5rem;">Данные получателя</h2>
+            <form id="orderForm" class="request-form" style="display: grid; gap: 1.2rem;">
+                <div class="field">
+                    <label for="orderName">Ваше имя</label>
+                    <input type="text" id="orderName" name="name" required placeholder="Иван Иванов" style="width: 100%; min-height: 2.75rem; border: 1px solid var(--control-border); padding: .55rem .72rem; border-radius: .5rem; font: inherit;">
+                </div>
+                <div class="field">
+                    <label for="orderEmail">Email</label>
+                    <input type="email" id="orderEmail" name="email" required placeholder="ivan@example.com" style="width: 100%; min-height: 2.75rem; border: 1px solid var(--control-border); padding: .55rem .72rem; border-radius: .5rem; font: inherit;">
+                </div>
+                <div class="field">
+                    <label for="orderPhone">Номер телефона</label>
+                    <input type="tel" id="orderPhone" name="phone" required placeholder="+7 (999) 123-45-67" style="width: 100%; min-height: 2.75rem; border: 1px solid var(--control-border); padding: .55rem .72rem; border-radius: .5rem; font: inherit;">
+                </div>
+                
+                <button type="submit" class="button button--primary" style="justify-self: start; margin-top: 1rem; width: 100%;">Подтвердить заказ</button>
+                <p id="orderStatus" style="color: var(--green); font-weight: 600; display: none; margin-top: 1rem; text-align: center;">Заказ успешно оформлен! Спасибо за покупку.</p>
+            </form>
         </div>
-        <button type="submit" class="btn btn-primary" style="padding: 14px; font-size: 1rem;">Отправить заявку</button>
-        <p id="orderMessage" style="display: none; color: green; font-weight: 600; text-align: center;"></p>
-    </form>
+    </div>
 </main>
 
-<footer style="background: var(--surface); border-top: 1px solid var(--border); padding: 40px 0; margin-top: 80px;">
-    <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px;">
+<footer class="site-footer">
+    <div class="wrap footer-inner">
         <div>
-            <p style="font-weight: 800; margin-bottom: 8px;">TechShop</p>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">Учебный магазин техники.<br>© 2026 Все права защищены.</p>
+            <strong>TechShop</strong>
+            <p>Учебный магазин техники. © 2026</p>
         </div>
-        <div>
-            <p style="font-weight: 600; margin-bottom: 8px;">Навигация</p>
-            <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 4px;">
-                <li><a href="index.html" style="color: var(--text-muted); font-size: 0.9rem;">Главная</a></li>
-                <li><a href="catalog.html" style="color: var(--text-muted); font-size: 0.9rem;">Каталог</a></li>
-                <li><a href="order.html" style="color: var(--text-muted); font-size: 0.9rem;">Корзина</a></li>
-            </ul>
-        </div>
-        <div>
-            <p style="font-weight: 600; margin-bottom: 8px;">Контакты</p>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">support@techshop.ru<br>+7 (900) 123-45-67</p>
-        </div>
+        <a class="back-to-top" href="#" aria-label="Наверх">↑</a>
     </div>
 </footer>
 
-<script src="js/data.js"></script>
 <script src="js/main.js"></script>
-<script>
-    document.getElementById('orderForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('name').value;
-        const msg = document.getElementById('orderMessage');
-        msg.textContent = `Спасибо, ${name}! Заявка отправлена.`;
-        msg.style.display = 'block';
-        e.target.reset();
-        localStorage.removeItem('cart');
-        updateCartBadge();
-    });
-</script>
 </body>
 </html>

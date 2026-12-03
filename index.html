@@ -3,59 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Техника для рабочего стола</title>
+    <meta name="description" content="TechShop — учебный магазин ноутбуков, мышей и клавиатур для работы и учебы.">
+    <title>Техника для работы — TechShop</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+<!-- Ссылка для аудита (появляется при нажатии Tab) -->
+<a href="#main-content" class="skip-link">Перейти к содержимому</a>
+
+<div class="topbar">
+    <div class="wrap">
+        <span>Москва · учебный магазин</span>
+        <a href="contacts.html">Обратная связь</a>
+    </div>
+</div>
+
 <header class="site-header">
-    <div class="container header-inner">
-        <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 8px;">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-    TechShop
-</a>
-        <nav class="nav">
-            <a href="index.html">Главная</a>
+    <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="TechShop — на главную">
+            <span class="brand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="20" x2="22" y2="20"></line></svg>
+            </span>
+            <span class="brand-word">Tech<span>Shop</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Основная навигация">
+            <a href="index.html" aria-current="page">Главная</a>
             <a href="catalog.html">Каталог</a>
-            <a href="order.html">Корзина <span class="js-cart-count" style="background: #0d6efd; color: white; padding: 2px 6px; border-radius: 10px; font-size: 0.8rem;">0</span></a>
+            <a href="contacts.html">Контакты</a>
         </nav>
+        <a class="cart-link" href="order.html" aria-label="Перейти в корзину">
+            Корзина <span class="cart-count js-cart-count" aria-label="Товаров в корзине">0</span>
+        </a>
     </div>
 </header>
 
-<main class="container">
-    <section class="hero">
-        <h1>Техника для работы</h1>
-        <p>Ноутбуки, мыши и клавиатуры для учебы, офиса и игр. Выберите идеальную модель.</p>
+<main class="wrap main" id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+            <p class="eyebrow">Каталог ноутбуков и аксессуаров</p>
+            <h1 id="hero-title">Техника для<br><span>работы и учёбы</span></h1>
+            <p class="hero-description">Ноутбуки, мыши и клавиатуры для офиса, учебы и игр. Сравните модели и соберите свой комплект.</p>
+            <div class="hero-facts">
+                <div>
+                    <small>Цены от</small>
+                    <strong>799 ₽</strong>
+                </div>
+                <p>5 моделей в трёх категориях</p>
+            </div>
+        </div>
     </section>
 
-    <section>
-        <h2 style="margin-bottom: 24px;">Популярные товары</h2>
-        <div class="products-grid" id="productsGrid"></div>
+    <section class="section" aria-labelledby="popular-title">
+        <div class="section-head">
+            <h2 id="popular-title">Популярные товары</h2>
+            <a href="catalog.html" class="button button--text">Весь каталог</a>
+        </div>
+        <!-- role="list" помогает скринридерам правильно читать сетку -->
+        <div class="product-grid" id="productsGrid" role="list"></div>
+    </section>
+
+    <section class="section" style="max-width: 49rem;" aria-labelledby="faq-title">
+        <h2 id="faq-title">Вопросы о магазине</h2>
+        <details class="faq">
+            <summary>Где сравнить модели?</summary>
+            <p>В таблице каталога указаны экран, процессор, ОЗУ и цена. Полный список характеристик есть на странице каждого товара.</p>
+        </details>
+        <details class="faq">
+            <summary>Как оформить заказ?</summary>
+            <p>Добавьте товары в корзину, проверьте количество и перейдите к оформлению.</p>
+        </details>
+        <details class="faq">
+            <summary>Что происходит с заявкой?</summary>
+            <p>Это учебный магазин. Браузер проверяет форму и показывает подтверждение. Оплата и доставка не выполняются.</p>
+        </details>
     </section>
 </main>
 
-<footer style="background: var(--surface); border-top: 1px solid var(--border); padding: 40px 0; margin-top: 80px;">
-    <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px;">
+<footer class="site-footer">
+    <div class="wrap footer-inner">
         <div>
-            <p style="font-weight: 800; margin-bottom: 8px;">TechShop</p>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">Учебный магазин техники.<br>© 2026 Все права защищены.</p>
+            <strong>TechShop</strong>
+            <p>Учебный магазин техники. © 2026</p>
         </div>
-        <div>
-            <p style="font-weight: 600; margin-bottom: 8px;">Навигация</p>
-            <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 4px;">
-                <li><a href="index.html" style="color: var(--text-muted); font-size: 0.9rem;">Главная</a></li>
-                <li><a href="catalog.html" style="color: var(--text-muted); font-size: 0.9rem;">Каталог</a></li>
-                <li><a href="order.html" style="color: var(--text-muted); font-size: 0.9rem;">Корзина</a></li>
-            </ul>
-        </div>
-        <div>
-            <p style="font-weight: 600; margin-bottom: 8px;">Контакты</p>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">support@techshop.ru<br>+7 (900) 123-45-67</p>
-        </div>
+        <a class="back-to-top" href="#" aria-label="Вернуться наверх" title="Наверх">↑</a>
     </div>
 </footer>
 
-<script src="js/data.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
