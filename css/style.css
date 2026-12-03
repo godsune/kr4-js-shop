@@ -69,16 +69,100 @@ a:hover { color: var(--accent-dark); }
 .cart-count { min-width: 1.45rem; padding: .05rem .2rem; background: var(--accent-text); color: var(--accent-dark); border-radius: 1rem; text-align: center; font-size: .8rem; }
 
 /* ================= ГЛАВНАЯ ================= */
-.hero { display: grid; gap: 1.5rem; align-items: stretch; padding-block: 2rem; }
-.hero-copy { max-width: 49rem; }
-.eyebrow { font-size: .78rem; font-weight: 800; color: var(--accent); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1rem; }
-.hero h1 { margin-bottom: 1.4rem; font-size: clamp(2.55rem, 5vw, 4rem); line-height: 1.07; letter-spacing: -.058em; }
-.hero h1 span { color: var(--accent); }
-.hero-description { max-width: 39ch; color: var(--muted); font-size: 1rem; line-height: 1.75; margin-bottom: 1.6rem; }
-.hero-facts { display: flex; align-items: center; gap: 1rem; margin-top: 1.9rem; }
-.hero-facts small { font-size: .78rem; font-weight: 800; color: var(--accent); letter-spacing: .12em; text-transform: uppercase; display: block; }
-.hero-facts strong { font-size: 1.45rem; letter-spacing: -.04em; display: block; }
-.hero-facts p { max-width: 15ch; border-left: 1px solid var(--line); padding-left: 1rem; margin: 0; font-size: .9rem; color: var(--muted); }
+.hero { 
+  display: grid; 
+  grid-template-columns: 1fr; /* На мобильных одна колонка */
+  gap: 2rem; 
+  align-items: center; 
+  padding-block: 2rem; 
+}
+
+.hero-copy { 
+  max-width: 49rem; 
+}
+
+.hero-image {
+  display: none; /* Прячем картинку на мобильных */
+}
+
+.eyebrow { 
+  font-size: .78rem; 
+  font-weight: 800; 
+  color: var(--accent); 
+  letter-spacing: .12em; 
+  text-transform: uppercase; 
+  margin-bottom: 1rem; 
+}
+
+.hero h1 { 
+  margin-bottom: 1.4rem; 
+  font-size: clamp(2.55rem, 5vw, 4rem); 
+  line-height: 1.07; 
+  letter-spacing: -.058em; 
+}
+
+.hero h1 span { 
+  color: var(--accent); 
+}
+
+.hero-description { 
+  max-width: 39ch; 
+  color: var(--muted); 
+  font-size: 1rem; 
+  line-height: 1.75; 
+  margin-bottom: 1.6rem; 
+}
+
+.hero-facts { 
+  display: flex; 
+  align-items: center; 
+  gap: 1rem; 
+  margin-top: 1.9rem; 
+}
+
+.hero-facts small { 
+  font-size: .78rem; 
+  font-weight: 800; 
+  color: var(--accent); 
+  letter-spacing: .12em; 
+  text-transform: uppercase; 
+  display: block; 
+}
+
+.hero-facts strong { 
+  font-size: 1.45rem; 
+  letter-spacing: -.04em; 
+  display: block; 
+}
+
+.hero-facts p { 
+  max-width: 15ch; 
+  border-left: 1px solid var(--line); 
+  padding-left: 1rem; 
+  margin: 0; 
+  font-size: .9rem; 
+  color: var(--muted); 
+}
+
+/* Показываем картинку и делаем 2 колонки на планшетах и ПК */
+@media (min-width: 768px) {
+  .hero {
+    grid-template-columns: 1.2fr 1fr; /* Текст слева, картинка справа */
+    padding-block: 4rem;
+  }
+  
+  .hero-image {
+    display: block;
+  }
+  
+  .hero-image img {
+    width: 100%;
+    height: auto;
+    max-height: 450px;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1)); /* Тень для объема */
+  }
+}
 
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
 .button--text { background: transparent; color: var(--accent); font-weight: 600; text-decoration: underline; }
