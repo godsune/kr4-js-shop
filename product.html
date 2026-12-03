@@ -1,121 +1,59 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Карточка товара учебного интернет-магазина.">
-  <title>Товар 1 – Учебный интернет-магазин</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товар — TechShop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+        @media (max-width: 768px) { .product-layout { grid-template-columns: 1fr; } }
+        .spec-table { width: 100%; border-collapse: collapse; }
+        .spec-table th, .spec-table td { padding: 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    </style>
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">ShopProject</a>
-
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html">Главная</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="catalog.html">Каталог</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="product.html">Товар</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="order.html">Заявка</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="contacts.html">Контакты</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
-          </li>
-        </ul>
-      </nav>
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 8px;">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    TechShop
+</a>
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="order.html">Корзина <span class="js-cart-count" style="background: #0d6efd; color: white; padding: 2px 6px; border-radius: 10px; font-size: 0.8rem;">0</span></a>
+        </nav>
     </div>
-  </header>
+</header>
 
-  <main>
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
-      <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
-      <span class="breadcrumbs__current">Товар 1</span>
-    </nav>
+<main class="container" style="padding-top: 40px; padding-bottom: 80px;">
+    <div id="productContainer"></div>
+</main>
 
-    <section class="section product-page">
+<footer style="background: var(--surface); border-top: 1px solid var(--border); padding: 40px 0; margin-top: 80px;">
+    <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px;">
+        <div>
+            <p style="font-weight: 800; margin-bottom: 8px;">TechShop</p>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Учебный магазин техники.<br>© 2026 Все права защищены.</p>
+        </div>
+        <div>
+            <p style="font-weight: 600; margin-bottom: 8px;">Навигация</p>
+            <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 4px;">
+                <li><a href="index.html" style="color: var(--text-muted); font-size: 0.9rem;">Главная</a></li>
+                <li><a href="catalog.html" style="color: var(--text-muted); font-size: 0.9rem;">Каталог</a></li>
+                <li><a href="order.html" style="color: var(--text-muted); font-size: 0.9rem;">Корзина</a></li>
+            </ul>
+        </div>
+        <div>
+            <p style="font-weight: 600; margin-bottom: 8px;">Контакты</p>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">support@techshop.ru<br>+7 (900) 123-45-67</p>
+        </div>
+    </div>
+</footer>
 
-      <article class="product-card product-card--featured product-page__card">
-        <span class="product-card__badge">Хит</span>
-                <img
-          class="product-page__image"
-          src="images/product-1.jpg"
-          alt="Товар 1 — учебный товар"
-          width="600"
-          height="600"
-        >
-        <h1 class="product-card__title">Товар 1</h1>
-        <p class="product-card__description">
-          Подробное описание учебного товара. Здесь можно разместить
-          информацию о назначении, материалах, особенностях и преимуществах.
-        </p>
-        <p class="product-card__price">Цена: 1000 руб.</p>
-        <a class="button button--primary product-card__button" href="order.html">
-          Оформить заявку
-        </a>
-      </article>
-
-      <table class="product-table">
-        <caption>Характеристики товара</caption>
-        <thead>
-          <tr>
-            <th>Параметр</th>
-            <th>Значение</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Категория</td>
-            <td>Учебный товар</td>
-          </tr>
-          <tr>
-            <td>Цена</td>
-            <td>1000 руб.</td>
-          </tr>
-          <tr>
-            <td>Наличие</td>
-            <td>В наличии</td>
-          </tr>
-          <tr>
-            <td>Гарантия</td>
-            <td>12 месяцев</td>
-          </tr>
-        </tbody>
-      </table>
-
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
-  </footer>
-
-  <button
-    class="scroll-top"
-    type="button"
-    aria-label="Наверх"
-    onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
-  >
-    ↑
-  </button>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

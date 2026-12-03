@@ -6,12 +6,16 @@
   <meta name="description" content="Контактная информация учебного интернет-магазина.">
   <title>Контакты – Учебный интернет-магазин</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
   <header class="site-header">
   <div class="site-header__inner">
-    <a class="site-header__logo" href="index.html">ShopProject</a>
+    <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 8px;">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    TechShop
+</a>
 
     <nav class="site-nav" aria-label="Основная навигация">
       <ul class="site-nav__list">
@@ -67,10 +71,26 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
-  </footer>
+<footer style="background: var(--surface); border-top: 1px solid var(--border); padding: 40px 0; margin-top: 80px;">
+    <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px;">
+        <div>
+            <p style="font-weight: 800; margin-bottom: 8px;">TechShop</p>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Учебный магазин техники.<br>© 2026 Все права защищены.</p>
+        </div>
+        <div>
+            <p style="font-weight: 600; margin-bottom: 8px;">Навигация</p>
+            <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 4px;">
+                <li><a href="index.html" style="color: var(--text-muted); font-size: 0.9rem;">Главная</a></li>
+                <li><a href="catalog.html" style="color: var(--text-muted); font-size: 0.9rem;">Каталог</a></li>
+                <li><a href="order.html" style="color: var(--text-muted); font-size: 0.9rem;">Корзина</a></li>
+            </ul>
+        </div>
+        <div>
+            <p style="font-weight: 600; margin-bottom: 8px;">Контакты</p>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">support@techshop.ru<br>+7 (900) 123-45-67</p>
+        </div>
+    </div>
+</footer>
 
   <button
     class="scroll-top"
